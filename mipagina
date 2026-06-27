@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carpeta de Instalación y Mantenimiento</title>
+    <style>
+        /* Estilos generales */
+        body {
+            background-color: #2f3136; /* Fondo gris oscuro */
+            color: #f0f0f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0; /* Quitamos el padding general para que el header pegue bien arriba */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* CONTENEDOR FIJO (STICKY HEADER) */
+        .header-sticky {
+            position: -webkit-sticky; /* Soporte para Safari */
+            position: sticky;
+            top: 0;
+            z-index: 1000; /* Asegura que quede por encima del contenido al hacer scroll */
+            background-color: #36393f;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border-bottom: 2px solid #202225;
+        }
+
+        /* Interfaz principal / Encabezado interno */
+        .header-container {
+            text-align: center;
+            padding: 20px 30px;
+            max-width: 900px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 1.6rem;
+            margin: 0 0 5px 0;
+        }
+
+        .materia-title {
+            color: #faa61a;
+            font-size: 1.15rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Datos informativos */
+        .info-grid {
+            font-size: 0.95rem;
+            color: #b9bbbe;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .info-inline {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        /* Menú de selección por Meses */
+        .menu-meses {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #4f545c;
+        }
+
+        /* Estilo de los botones de los meses */
+        .btn-mes {
+            background-color: #4f545c;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-mes:hover {
+            background-color: #7289da;
+        }
+
+        /* Mes activo */
+        .btn-mes.activo {
+            background-color: #7289da;
+            box-shadow: 0 0 10px rgba(114, 137, 218, 0.5);
+        }
+
+        /* Contenedor para dar espacio al contenido debido al header fijo */
+        .main-content {
+            max-width: 900px;
+            width: 100%;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        /* Contenedores de contenido de cada mes */
+        .content-mes {
+            display: none; /* Ocultos por defecto, JS los muestra */
+            width: 100%;
+            animation: fadeIn 0.3s ease; /* Efecto suave al aparecer */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bloques individuales de clases dentro del mes */
+        .clase-card {
+            background-color: #36393f;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+        }
+
+        .fecha-tag {
+            color: #43b581;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #4f545c;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .titulo-actividad {
+            color: #faa61a;
+            font-size: 1.25rem;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            line-height: 1.6;
+            color: #dcddde;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        .respuesta {
+            background-color: #2f3136;
+            padding: 15px;
+            border-left: 4px solid #7289da;
+            border-radius: 4px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #2f3136;
+        }
+
+        th, td {
+            border: 1px solid #4f545c;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #202225;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA FIJA FLOTANTE -->
+    <div class="header-sticky">
+        <div class="header-container">
+            <h1>Carpeta de instalación y mantenimiento del primer cuatrimestre</h1>
+            <div class="materia-title">Materia: Instalación y mantenimiento de hardware y software III</div>
+            
+            <div class="info-grid">
+                <div class="info-inline"><strong>Período:</strong> marzo - junio</div>
+                <div class="info-inline"><strong>Escuela:</strong> Comercio n°2</div>
+                <div class="info-inline"><strong>Profesor:</strong> Romano Andrés</div>
+                <div class="info-inline"><strong>Curso:</strong> 5°1</div>
+            </div>
+
+            <!-- Botones selectores por mes -->
+            <div class="menu-meses">
+                <button class="btn-mes" onclick="filtrarMes('marzo', this)">Marzo</button>
+                <button class="btn-mes" onclick="filtrarMes('abril', this)">Abril</button>
+                <button class="btn-mes" onclick="filtrarMes('mayo', this)">Mayo</button>
+                <button class="btn-mes" onclick="filtrarMes('junio', this)">Junio</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DE CONTENIDO -->
+    <div class="main-content">
+
+        <!-- ================= CONTENIDO: MARZO ================= -->
+        <div class="content-mes" id="marzo">
+            
+            <!-- Clase 04/03/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 04/03/26</div>
+                <div class="titulo-actividad">Etapa de diagnóstico</div>
+                <p><strong>Responder las siguientes preguntas:</strong></p>
+                <ol>
+                    <li>Definan sistema operativo</li>
+                    <li>Diferencias entre memoria RAM y ROM</li>
+                    <li>Mencionar 2 ejemplos de mantenimiento preventivo en software</li>
+                    <li>Mencione las herramientas de un técnico</li>
+                    <li>¿Qué debería tener en cuenta antes de actualizar un dispositivo?</li>
+                    <li>Describan qué es backup o copia de seguridad</li>
+                </ol>
+                <div class="respuesta">
+                    <p><strong>Respuestas:</strong></p>
+                    <p><strong>1)</strong> Un sistema operativo es un conjunto de programas que trabajan en conjunto para el funcionamiento del dispositivo, así mismo también controla y utiliza el hardware.</p>
+                    <p><strong>2)</strong> La RAM (Random Access Memory o Memoria de Acceso Aleatorio) es un componente de almacenamiento que funciona de manera volátil, en resumen, se eliminan sus datos una vez que se corta el suministro eléctrico, guarda los datos de acceso aleatorio. La ROM, en cambio, guarda datos de forma permanente, por ejemplo los datos del fabricante.</p>
+                    <p><strong>3)</strong> Actualizar los drivers y ejecutar un antivirus cada cierto tiempo.</p>
+                    <p><strong>4)</strong> Tester, Multímetro, cinta aislante, cinta de papel, pulsera antiestática, desatornillador philips, punta estrella, punta plana, regla, pasta térmica, goma de borrar, cuaderno, lapicera, corrector, marcador, alcohol isopropílico, algodón, hisopos, tarjeta, desatornillador crick, disco duro portable, pendrive, pendrive booteable y linterna.</p>
+                    <p><strong>5)</strong> Realizar una copia de seguridad y verificar que tenga el suministro eléctrico necesario para toda la descarga.</p>
+                    <p><strong>6)</strong> Simple y llanamente es un respaldo de datos del SO.</p>
+                    <p><em>Nota Personal: 8.75</em></p>
+                </div>
+            </div>
+
+            <!-- Clase 06/03/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 06/03/26</div>
+                <div class="titulo-actividad">Actividad de diagnóstico</div>
+                <p><strong>Responder las siguientes preguntas:</strong></p>
+                <ol>
+                    <li>¿En cuántas partes se divide la placa madre? Mencione cada una</li>
+                    <li>¿Por qué Windows se instala por defecto en la partición “C”?</li>
+                    <li>¿Cuál es la diferencia entre actualización de software y sistema operativo?</li>
+                    <li>Describan los pasos para preparar un pendrive booteable</li>
+                    <li>¿Cómo se accede al BIOS para cambiar el orden de arranque?</li>
+                </ol>
+                <div class="respuesta">
+                    <p><strong>Respuestas:</strong></p>
+                    <p><strong>1)</strong> La placa madre se divide en: Puerto Norte y Puerto Sur.<br>
+                    El Puerto Norte abarca: CPU, RAM, Tarjeta Gráfica, etc (Componentes de alto rendimiento).<br>
+                    El Puente Sur abarca: Almacenamientos (HDD, SSD, etc), puertos USB, audio, red, etc. (Encargada de los periféricos y dispositivos de entrada/salida).</p>
+                    <p><strong>2)</strong> Se instala en la partición “C” por el simple hecho de que “A” y “B” están destinadas a otros disquette.</p>
+                    <p><strong>3)</strong> La actualización de software abarca cambios o mejoras en programas específicos (Navegadores, aplicaciones, videojuegos, etc) y en el caso del SO que controla todo el hardware y coordina los programas. Su diferencia principal es que el SO afecta al entorno y gestión completo del equipo, el software es algo más “menor”.</p>
+                    <p><strong>4) Cómo preparar un pendrive booteable (con Rufus):</strong><br>
+                    - Insertamos el pendrive.<br>
+                    - Ejecutamos el archivo .exe de Rufus.<br>
+                    - Seleccionamos la imagen ISO (previamente instalada).<br>
+                    - Iniciamos el proceso (en caso de que no toquemos las configuraciones y demos predeterminado).<br>
+                    - Esperamos que termine el proceso (el programa te avisará).<br>
+                    - Quitamos el pendrive booteable.<br>
+                    ¡Disfrutamos!</p>
+                    <p><strong>5) Pasos para acceder al BIOS:</strong><br>
+                    1- Apenas se enciende el equipo, presionamos F2, F10 o Suprimir(eliminar).<br>
+                    2- Entramos al BIOS.<br>
+                    3- Buscamos "Boot".<br>
+                    4- Allí podremos seleccionar qué dispositivo arranca primero.<br>
+                    5- Guardamos los cambios con F10.</p>
+                </div>
+            </div>
+
+            <!-- Clase 11/03/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 11/3/26</div>
+                <div class="titulo-actividad">Aviso</div>
+                <p>Repasar para la próxima clase los componentes internos de un PC y su funcionamiento. “Tipos de Memoria RAM y Placa Madre.”</p>
+            </div>
+
+            <!-- Clase 13/03/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 13/3/26</div>
+                <div class="titulo-actividad">Diagnóstico (Trabajo Grupal)</div>
+                <ol>
+                    <li>Seleccionar una revista de técnico PC, que se encuentra en el classroom.</li>
+                    <li>Luego de leerla realizar un breve reporte sobre la misma, para luego exponerla en clase (Tiempo de la actividad: 30m)</li>
+                </ol>
+                <p><strong>Revista elegida:</strong> “Periféricos: Teclado, Mouse y Parlantes, N°22”</p>
+                <p><strong>Integrantes:</strong> Quirós Benjamín, González Agustín, Navarro Mateo</p>
+            </div>
+
+            <!-- Clase 20/03/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 20/3/26</div>
+                <div class="titulo-actividad">Diagrama del funcionamiento detallado del ordenador</div>
+                <p><strong>1. Entrada de datos</strong> - El usuario ingresa datos a través de dispositivos de entrada (Teclado, Mouse, etc). Los datos ingresados se envían al Procesador para su procesamiento.</p>
+                <p><strong>2. Procesador (CPU)</strong> - Recibe instrucciones y datos del “Sistema Operativo” y de los programas. Ejecuta instrucciones y realiza cálculos. Almacena resultados en la “memoria RAM”.</p>
+                <p><strong>3. Memoria RAM</strong> - Almacena datos y programas temporalmente mientras el ordenador está encendido. Proporciona acceso rápido a los datos y programas que el procesador necesita.</p>
+                <p><strong>4. Disco Duro (HD) o Unidad de Estado Sólido (SSD)</strong> - Almacena datos y programas a largo plazo. Proporciona almacenamiento permanente para el sistema operativo, programas y archivos.</p>
+                <p><strong>5. Tarjeta Gráfica</strong> - Procesa imágenes y vídeos para su visualización en la pantalla. Recibe instrucciones del “procesador” y envía la imagen procesada a la pantalla.</p>
+                <p><strong>6. Salida de datos</strong> - Los resultados procesados se envían a dispositivos de salida (pantalla, impresora, etc.). El usuario puede ver los resultados en pantalla o imprimirlos.</p>
+                <p><strong>7. Sistema Operativo</strong> - Gestión de los recursos del ordenador y proporciona una interfaz de usuario. Coordina la ejecución de programas y el acceso a los dispositivos de hardware.</p>
+                <p><strong>Conexiones:</strong><br>
+                Procesador → Memoria RAM: El procesador accede a los datos y programas almacenados en la memoria RAM.<br>
+                Memoria RAM → Disco Duro (HD) o SSD: La memoria RAM carga datos y programas desde el disco duro o SSD.<br>
+                Procesador → Tarjeta gráfica (GPU): El procesador envía instrucciones a la tarjeta gráfica para procesar imágenes y video.<br>
+                Tarjeta gráfica → Pantalla: La tarjeta gráfica envía las imágenes procesadas a la pantalla para su visualización.</p>
+            </div>
+
+            <!-- Clase 27/03/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 27/03/26</div>
+                <div class="titulo-actividad">Microprocesador (Actividad Individual)</div>
+                <p>Realizar un mapa conceptual que contenga: Funcionalidad, características, compatibilidad, velocidad, etc. Sobre el microprocesador.</p>
+                <table>
+                    <tr>
+                        <th>Funcionalidad</th>
+                        <th>Características</th>
+                        <th>Compatibilidad</th>
+                    </tr>
+                    <tr>
+                        <td>Ejecuta instrucciones de software, gestiona datos y realiza operaciones Lógicas / Aritméticas de código binario.</td>
+                        <td>Es un circuito integrado, se caracteriza por su velocidad de reloj (GHz) y el procesamiento de varios núcleos e instrucciones.<br>- Su arquitectura se basa en bits.<br>- Su consumo en vatios.<br>- Algunos traen gráficos integrados.</td>
+                        <td>La compatibilidad se establece según el socket de la placa base, chipset y la versión del BIOS.</td>
+                    </tr>
+                </table>
+                <p><strong>Núcleos:</strong> El trabajador físico, procesa info en paralelo y puede tener 2, 4, 8 o más núcleos, funciona por hilos, que es la división de trabajo.</p>
+                <p><strong>Velocidad de Reloj:</strong> Es la velocidad que indica cuántos ciclos hace el microprocesador por segundo. 1 GHz = mil millones de ciclos por segundo. La velocidad promedio es 1.6 - 3.8 GHz.</p>
+            <img src="microprocesador.jpg.webp" alt="microprocesador" style="width:100%; max-width:600px; display:block; margin:15px auto; border-radius:8px; border: 1px solid #4f545c;">
+            </div>
+        </div>
+
+
+        <!-- ================= CONTENIDO: ABRIL ================= -->
+        <div class="content-mes" id="abril">
+            
+            <!-- Clase 01/04/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 1/4/26</div>
+                <div class="titulo-actividad">Placa Madre</div>
+                <p><strong>Actividad:</strong> 1- Clasificar, identificar y describir todos los componentes electrónicos de una placa madre. 2- Para la próxima clase estudiar TODO de la carpeta, probable examen sorpresa.</p>
+                <div class="respuesta">
+                    <p><strong>Componentes identificados:</strong></p>
+                    <img src="placamadre.jpg.webp" alt="placa madre" style="width:100%; max-width:600px; display:block; margin:15px auto; border-radius:8px; border: 1px solid #4f545c;">
+                    <ul>
+                        <li><strong>1- Batería CR2032:</strong> Alimenta la placa madre, de litio y con 3v. CR: Litio. Primeros 2 dígitos: Mililitros de Litio. Segundos 2 dígitos: Grosor.</li>
+                        <li><strong>2- Conectores USB:</strong> Admiten 2 conectores USB del chasis de la placa madre.</li>
+                        <li><strong>3- PCI Express:</strong> Conectores para tarjetas de video.</li>
+                        <li><strong>4- PCI 1 y 2:</strong> Conectores universales para tarjetas de sonido, red, expansión.</li>
+                        <li><strong>5- Conector TPM:</strong> Almacena claves criptográficas para la protección de datos.</li>
+                        <li><strong>6- Conectores PCIE:</strong> Conectores modernos para dispositivos más pequeños como tarjetas de sonido.</li>
+                        <li><strong>7- Conector COM:</strong> Es un puerto serie, para cajas registradoras y demás.</li>
+                        <li><strong>8- Conector de audio frontal:</strong> Conector de auriculares, micrófono, etc.</li>
+                        <li><strong>9- Controladores de bus:</strong> Para dispositivos electrónicos (Fluye información de forma directa).</li>
+                        <li><strong>10- CPU FAN:</strong> Para conectar los sistemas de refrigeración.</li>
+                        <li><strong>11- Conectores para periféricos externos</strong></li>
+                        <li><strong>12- Puerto VGA:</strong> Conectores de video, tarjeta gráfica, etc.</li>
+                        <li><strong>13- CMOS:</strong> Alimentación autónoma del BIOS.</li>
+                        <li><strong>14- Conector ATX-12V+:</strong> Adicional de 8 pines en caso de alto consumo.</li>
+                        <li><strong>15- Transistores MOSFET:</strong> Módulo regulador del voltaje VRAM.</li>
+                        <li><strong>16- Zócalo CPU:</strong> Lugar donde descansa el CPU.</li>
+                        <li><strong>17- Ranuras DIMM:</strong> Tarjetas de memoria RAM.</li>
+                        <li><strong>18- Conectores ATX:</strong> Fuente de alimentación.</li>
+                        <li><strong>19- Disipador (chipset debajo) del puente norte.</strong></li>
+                        <li><strong>20- Condensadores:</strong> Absorben pulsos de la fuente de alimentación.</li>
+                        <li><strong>21- Chipset del Puente Sur:</strong> Encargado de los periféricos (A veces tiene disipador).</li>
+                        <li><strong>22- Bobina:</strong> Almacena y descarga.</li>
+                        <li><strong>23- Conector ID:</strong> Disco Duro.</li>
+                        <li><strong>24- BIOS:</strong> Sistema de arranque.</li>
+                        <li><strong>25- Inductores:</strong> Se opone a la corriente.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Clase 08/04/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 8/4/26</div>
+                <div class="titulo-actividad">Aviso</div>
+                <p>Para la próxima clase investigar sobre los conectores del panel frontal de gabinete. Para la próxima clase estudiar para el oral TODO de la carpeta (En especial el diagrama).</p>
+            </div>
+
+            <!-- Clase 09/04/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 9/4/26</div>
+                <div class="titulo-actividad">Conectores del Panel Frontal</div>
+                <p>Los conectores del panel frontal son un conjunto de pines donde se conectan los cables del gabinete del PC, para que funcionen el botón de encendido (POWER), botón de reinicio (Reset) y el conjunto de luces (Encendido y el disco).</p>
+                <p><strong>Colores de referencia:</strong></p>
+                <ul>
+                    <li>Verde: Led encendido</li>
+                    <li>Amarillo: LED del disco (HDD)</li>
+                    <li>Naranja: Botón de encendido</li>
+                    <li>Azul: Botón de reinicio</li>
+                    <li>Blanco/Negro: Tierra</li>
+                </ul>
+            </div>
+
+            <!-- Clase 15/04/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 15/4/26</div>
+                <div class="titulo-actividad">Aviso y Tipos de Disco Duro</div>
+                <p>Examen oral sobre los contenidos de la carpeta.</p>
+                <p><strong>Tipos de disco duro:</strong></p>
+                <ul>
+                    <li><strong>HDD</strong></li>
+                    <li><strong>SSD:</strong> M.2 SATA, M.2 NVMe (2 más rápidos) / SSD SATA (Lentos, compatibles) / SSD PCIe (Expansión)</li>
+                    <li><strong>Formatos M.2 comunes:</strong> 2280, 2260, 2242, 2930, 22110</li>
+                </ul>
+            </div>
+
+            <!-- Clase 17/04/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 17/4/26</div>
+                <div class="titulo-actividad">Actividad N°1: Diagnóstico por código POST – Reparación</div>
+                <table>
+                    <tr><th>ITEM</th><th>DETALLE</th></tr>
+                    <tr><td>Falla reportada</td><td>"Al presionar el botón de encendido, los coolers giran 2 segundos y la PC se apaga sola, no hay pitidos. Al segundo intento pasa lo mismo."</td></tr>
+                    <tr><td>Hipótesis principal</td><td>"Se sospecha de 2 componentes críticos, los cuales son la PSU y la Motherboard, lo cual explica el porqué no hay pitido, pues la BIOS no llega a iniciarse."</td></tr>
+                    <tr><td>Descarte</td><td>"Descartamos la pila CMOS, puesto que es solo la encargada de guardar la configuración de la BIOS, incluso si no funciona la PC aún encendería."</td></tr>
+                    <tr><td>Método propuesto</td><td>"Antes de abrir el equipo, revisaremos los toma corriente, el cable CA, desconectaremos los periféricos para asegurar que no haya corto, trataremos de encenderla nuevamente y oleremos cerca de los puertos USB y la PSU, una vez abierta, haremos un puente para verificar la PSU."</td></tr>
+                    <tr><td>Norma de seguridad</td><td>"Desconectaremos la electricidad de la PC, extraeremos la PSU, nos quitaremos la joyería que tengamos, nos atamos el pelo, evitamos usar ropa muy holgada y utilizamos una pulsera antiestática."</td></tr>
+                    <tr><td>Solución teórica</td><td>"Realizaremos un mantenimiento a ambos componentes (Motherboard, PSU) para intentar rescatarlos, en caso contrario realizaremos el reemplazo."</td></tr>
+                </table>
+                <div class="respuesta">
+                    <p><strong>Respuestas a preguntas complementarias:</strong></p>
+                    <p><strong>1)</strong> Los principales componentes sospechosos son la PSU y la motherboard. La PC no emite ningún pitido porque el BIOS no logra iniciarse.</p>
+                    <p><strong>2)</strong> La pila CMOS es la encargada de mantener la configuración de la BIOS. Cuando no funciona la PC sigue iniciando, pide F1, pero el internet no funciona, se desconfigura la fecha y hora, y por consecuente el navegador no funciona; esta no podría ser la causa porque no encaja en los síntomas.</p>
+                    <p><strong>3) Pasos sin abrir el gabinete:</strong> 1. Revisar el cable 220v (C.A). 2. Desconectar todos los periféricos USB para ver si no hay corto. 3. Prueba de olor.</p>
+                </div>
+            </div>
+
+            <!-- Clase 22/04/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 22/04/26</div>
+                <div class="titulo-actividad">Actividad 2: Análisis de compatibilidad – Instalación avanzada</div>
+                <table>
+                    <tr><th>ITEM</th><th>DETALLE</th></tr>
+                    <tr><td>Solicitud</td><td>"El cliente nos solicita armar una PC con los siguientes componentes: CPU Intel I5-12400f, Mother Asus B660M, RAM 16GB DDR5 5200MHz, GPU RTX 3060 y una PSU genérica de 500w, y verificar compatibilidad."</td></tr>
+                    <tr><td>Incompatibilidad 1</td><td>"RAM DDR5 incompatible con Mother DDR4, una solución es vender la RAM DDR5 16GB y comprar 2 RAM 8GB DDR4."</td></tr>
+                    <tr><td>Incompatibilidad 2</td><td>"PSU Genérica 500w insuficiente para GPU RTX 3060, solución propuesta: reemplazar PSU por una con verificación 80Plus > 650w."</td></tr>
+                    <tr><td>Riesgo detectado</td><td>La PSU de “500w” puede llegar a quemar la GPU y la Motherboard puesto que solo brinda 30w reales y el sistema completo MÍNIMO necesita 300w.</td></tr>
+                    <tr><td>Normas aplicadas</td><td>"Verificar estándares de la fuente y no instalar componentes con riesgo, verificar lo mínimo y necesario que necesita cada componente."</td></tr>
+                </table>
+                <div class="respuesta">
+                    <p><strong>Respuestas del análisis:</strong></p>
+                    <p><strong>1)</strong> Compatible porque el CPU utiliza un LGA1700 y la motherboard posee uno. El socket LGA1700 simplemente hace alusión a sus 1700 contactos.</p>
+                    <p><strong>2)</strong> Incompatible. Esta no funcionaría porque la motherboard B660M es compatible con DDR4 y la DDR5 simplemente no encastra.</p>
+                    <p><strong>3)</strong> La PSU NO es adecuada para la GPU y es peligrosa, puesto que la GPU utiliza 170w y el sistema completo 360w, el problema está en que la fuente genérica de “500w” solo da 30w reales y 300w máximo. Esto puede quemar la GPU y la placa madre. (OVP: Protección contra sobre voltaje, UVP: Protección contra bajo voltaje).</p>
+                </div>
+            </div>
+
+            <!-- Clase 24/04/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 24/04/26</div>
+                <div class="titulo-actividad">Actividad 3: Análisis de Rendimiento (Cuello de Botella)</div>
+                <img src="administrador de tarea.webp" alt="administrador de tarea" style="width:100%; max-width:600px; display:block; margin:15px auto; border-radius:8px; border: 1px solid #4f545c;">
+                <table>
+                    <tr><th>ITEM</th><th>DETALLE</th></tr>
+                    <tr><td>Síntoma</td><td>Fatiga general del sistema operativo.</td></tr>
+                    <tr><td>Diagnóstico</td><td>Cuello de botella de RAM. El sistema está realizando swapping en el disco.</td></tr>
+                    <tr><td>Causa raíz</td><td>RAM física insuficiente para la carga de trabajo.</td></tr>
+                    <tr><td>Solución inmediata</td><td>Cierre de aplicaciones para liberar RAM.</td></tr>
+                    <tr><td>Solución definitiva</td><td>Amplificación de RAM a 16GB totales.</td></tr>
+                    <tr><td>Norma aplicada</td><td>ISO 9241: Norma internacional de ergonomía y usabilidad. Su objetivo es que los programas sean cómodos de usar.</td></tr>
+                </table>
+                <div class="respuesta">
+                    <p><strong>Respuestas del análisis:</strong></p>
+                    <p><strong>1)</strong> El cuello de botella principal es la RAM. Fundamento: Aunque el disco esté al 100% es una consecuencia. La causa raíz es que la RAM está al 97%. El CPU está al 15%, es decir que no es fallo del procesador.</p>
+                    <p><strong>2)</strong> Al agotarse la RAM física, Windows mueve datos de la RAM a archivos de paginación en el disco. El disco se satura al 100% leyendo y escribiendo esos datos, que es 100 veces más lento que la RAM. Por eso se congela (Swapping).</p>
+                    <p><strong>3) Soluciones ordenadas por costo:</strong><br>
+                    1. Costo 0: Cerrar programas y pestañas, limitar inicio automático.<br>
+                    2. Costo Bajo: Optimizar Windows, desactivar efectos visuales, ajustar memoria virtual.<br>
+                    3. Costo Alto: Solución definitiva, ampliar RAM física, instalar 8 GB de RAM mínimo.</p>
+                </div>
+            </div>
+
+            <!-- Clase 29/04/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 29/04/26</div>
+                <div class="titulo-actividad">Actividad 4: Normas de seguridad eléctrica y ESD</div>
+                <table>
+                    <tr><th>ITEM</th><th>DETALLE</th></tr>
+                    <tr><td>Tarea</td><td>Reemplazo de PSU (Power Supply Unit)</td></tr>
+                    <tr><td>Riesgos Identificados</td><td>Riesgo eléctrico: Electrocución por 220v. Riesgo ESD: Daño a componentes. Riesgo Mecánico: Corte con una chapa.</td></tr>
+                    <tr><td>Medidas preventivas</td><td>1. Desenergizar y verificar ausencia de tensión. 2. Uso de EPP y zona EPA. 3. No abrir PSU. 4. Verificar puesta a tierra del taller.</td></tr>
+                    <tr><td>Procedimiento</td><td>"Desconectar 220v (CA), colocarse pulsera, descargar la estática, desconectar cables ATX, CPU, PCI-E, retirar tornillos e instalar PSU."</td></tr>
+                    <tr><td>Protocolo de emergencia</td><td>"Usar matafuegos clase C (Anti chispa-humo), ante electrocución cortar energía general y llamar a emergencia. NO TOCAR A LA VÍCTIMA."</td></tr>
+                </table>
+                <div class="respuesta">
+                    <p><strong>Respuestas de seguridad:</strong></p>
+                    <p><strong>1) Elementos de Protección Personal (EPP):</strong><br>
+                    - Pulsera antiestática: Previene ESD en la placa madre.<br>
+                    - Calzado de seguridad dieléctrico: Aisla de descargas a tierra.<br>
+                    - Anteojos de seguridad: Protege de explosión de capacitores.</p>
+                    <p><strong>2) Peligro de la PSU:</strong> Nunca se abre porque los capacitores de la fuente primaria almacenan 300V DC incluso semanas después de desconectada. La descarga puede ser mortal.</p>
+                    <p><strong>3) Falla de Disyuntor:</strong> No rearmarlo inmediatamente, significa que hay una fuga de corriente. Inmediatamente se debe retirar la PSU y etiquetarla como “fuera de servicio” para después enviarla a un personal especializado.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= CONTENIDO: MAYO ================= -->
+        <div class="content-mes" id="mayo">
+            
+            <!-- Clase 06/05/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 6/5/26</div>
+                <div class="titulo-actividad">Actividad 5: Ergonomía en el puesto técnico</div>
+                <table>
+                    <tr><th>ITEM</th><th>DETALLE</th></tr>
+                    <tr><td>Puesto evaluado</td><td>Banco de preparación de notebooks.</td></tr>
+                    <tr><td>Incumplimiento Ley 19.587</td><td>Art 6: Altura de plano de trabajo inadecuado. Art 8: Silla no ergonómica. Art 10: Iluminación deficiente (&lt;500 lux).</td></tr>
+                    <tr><td>Riesgo para la salud</td><td>"Desarrollo de TME: Cervicalgia por elevación de hombros, síndrome del Túnel carpiano por flexión de muñeca. Fatiga visual."</td></tr>
+                    <tr><td>Medidas correctivas</td><td>"Adecuar la altura de mesa a 72cm, proveer silla con 5 apoyos, regulable y apoyo lumbar. Instalar panel LED de 600x600 (Lux) de 40w."</td></tr>
+                </table>
+                <div class="respuesta">
+                    <p><strong>Respuestas de ergonomía:</strong></p>
+                    <p><strong>1) Errores identificados:</strong><br>
+                    - Altura de plano de trabajo: 90 cm es para trabajo de pie. Para sentado debe ser 70-75 cm. Obliga a levantar los hombros.<br>
+                    - Silla: Sin respaldo ni apoyo lumbar, no permite mantener la correcta postura de la columna (Curva Lordótica).<br>
+                    - Iluminación: Las sombras generan fatiga visual y obligan a posturas forzadas para ver.</p>
+                    <p><strong>2) Relación con TME:</strong> Los TME son lesiones en músculos, tendones y nervios por posturas forzadas. Con una mesa de 90 cm, usted debe flexionar las muñecas hacia arriba para tipear, comprimiendo el túnel carpiano. Esto causa inflamación y dolor, pudiendo derivar en el “síndrome del túnel carpiano”.</p>
+                    <p><strong>3) Correcciones:</strong> 1- Bajar la mesa o usar una silla regulable en altura para que los codos queden en 90°. 2- Proveer silla ergonómica con apoyo lumbar regulable y apoya brazos. 3- Instalar iluminación “Led de 500 lux +” sin sombras, con luz difusa desde arriba.</p>
+                </div>
+            </div>
+
+            <!-- Clase 13/05/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 13/5/26</div>
+                <div class="titulo-actividad">Hardware Stressing</div>
+                <p><strong>Concepto:</strong> Proceso de someter componentes informáticos a condiciones extremas de trabajo para evaluar estabilidad, rendimiento o determinar el punto de falla.</p>
+                <p><strong>Programas recomendados:</strong> Prime95, Furmark, HWMonitor.</p>
+                <div class="respuesta">
+                    <p><strong>Actividades resueltas en clase:</strong></p>
+                    <p><strong>Act 1:</strong> Para mí sería importante no solo para conocer los límites de la computadora usada, sino para evaluar el estado en que se encuentran los componentes en base al resultado de la prueba. Ej: Realizo una prueba para ver si soporta programas pesados de X disciplina, como la arquitectura.</p>
+                    <p><strong>Act 2 (Caso de las 10 PC):</strong> Fallaron en detectar fallos físicos latentes antes del uso cotidiano y la verificación de la eficiencia real de los sistemas de configuración. Mi recomendación es extraer las 5 computadoras y realizarles una prueba de estrés a cada una para identificar el problema.</p>
+                    <p><strong>Act 3 (Relación de fallas):</strong><br>
+                    1. La pantalla muestra fallas y texturas deformadas en un entorno 3D → GPU.<br>
+                    2. El SO se tilda por completo al procesar una tarea de cálculo gigante → CPU.<br>
+                    3. La PC se apaga por completo y se apaga sin previo aviso de error → PSU.</p>
+                    <img src="furmark.webp" alt="furmark" style="width:100%; max-width:600px; display:block; margin:15px auto; border-radius:8px; border: 1px solid #4f545c;">
+                </div>
+                <p><strong>Protocolo de seguridad (Informe de 3 pasos):</strong></p>
+                <p><strong>1- Verificación física y térmica del equipo:</strong> Revisar que los ventiladores funcionen correctamente, verificar que no haya acumulación excesiva de polvo y controlar las temperaturas iniciales del CPU y GPU mediante el sistema de monitoreo.</p>
+                <p><strong>2- Protección de datos y estabilidad eléctrica:</strong> Guardar y cerrar todos los datos importantes, cerrar programas innecesarios en segundo plano y realizar copia de seguridad del sistema.</p>
+                <p><strong>3- Configuración y control del software de estrés:</strong> Seleccionar el componente a evaluar (CPU, GPU, RAM, PSU), configurar duración inicial corta para pruebas preliminares y utilizar las herramientas de monitoreo en tiempo real.</p>
+            </div>
+
+            <!-- Clase 29/05/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 29/5/26</div>
+                <div class="titulo-actividad">Guía de programas y Registro Térmico</div>
+                <ul>
+                    <li><strong>Prime95:</strong> Exigencia máxima de CPU y memoria RAM mediante cálculos matemáticos.</li>
+                    <li><strong>FurMark:</strong> Diagnóstico para la GPU que utiliza renderizado 3D de alta densidad (anillo peludo).</li>
+                    <li><strong>HWMonitor:</strong> Registra en tiempo real voltajes, velocidades de ventiladores y temperaturas.</li>
+                </ul>
+                <p><strong>Diagrama de flujo seguro para pruebas:</strong></p>
+                <p>1. Ejecutar HWMonitor como administrador → 2. Verificar temperatura en reposo → 3. Ejecutar FurMark → 4. Configurar la resolución nativa del monitor → 5. Hacer clic en “GPU Stress Test” y "GO!" → 6. Monitorear de 10-15 min (¿Supera los 90°C o hay fallas? SI -> Presionar ESC de inmediato / NO -> Continuar) → 7. Presionar ESC luego de finalizar → 8. Dejar HWMonitor abierto por 10 min para enfriamiento → 9. Cerrar HWMonitor.</p>
+                <p><strong>Planilla de Registro de Datos (Caso Práctico Registrado):</strong></p>
+                <table>
+                    <tr>
+                        <th>Componente evaluado</th>
+                        <th>Software utilizado</th>
+                        <th>Temp. Inicial (Reposo)</th>
+                        <th>Temp. Máxima (5 min)</th>
+                        <th>Temp. Estable (10 min)</th>
+                        <th>Temp. Post-Prueba (Enfriamiento)</th>
+                        <th>Estado del equipo</th>
+                    </tr>
+                    <tr>
+                        <td>CPU</td>
+                        <td>Prime95</td>
+                        <td>40°C</td>
+                        <td>72°C</td>
+                        <td>78°C</td>
+                        <td>45°C</td>
+                        <td>Prueba aprobada</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- ================= CONTENIDO: JUNIO ================= -->
+        <div class="content-mes" id="junio">
+            
+            <!-- Clase 08/06/26 -->
+            <div class="clase-card">
+                <div class="fecha-tag">Fecha: 08/06/26</div>
+                <div class="titulo-actividad">Actividad 6: Redes y direccionamiento IP</div>
+                <table>
+                    <tr><th>ITEM</th><th>DETALLE</th></tr>
+                    <tr><td>Incidencia</td><td>Pérdida de conectividad en PC N°2 y PC N°10. Diagnóstico: IP duplicada 192.168.1.10.</td></tr>
+                    <tr><td>Causa raíz</td><td>Asignación de IP estática dentro del rango del DHCP. Falla de administración de red. Liberación y renovación de IP vía CMD.</td></tr>
+                    <tr><td>Protocolo de solución</td><td>Verificación de conectividad con ping 8.8.8.8. Acceso al router para crear reservas DHCP de IP para la PC N°2.</td></tr>
+                    <tr><td>Prevención</td><td>Documentar todas las IP estáticas. Excluir el rango .2 a .20 del DHCP para uso de servidores e impresoras. Capacitar al personal.</td></tr>
+                    <tr><td>Normas applied</td><td>IEEE 802.3: Estándar Ethernet. Buenas prácticas de administración de LAN.</td></tr>
+                </table>
+                <div class="respuesta">
+                    <p><strong>Respuestas del área de redes:</strong></p>
+                    <p><strong>1) Problema:</strong> Conflicto de IP. Definición: Es un error de red de capa 3 (Red) del modelo OSI / TCP. Ocurre cuando 2 o más dispositivos de la misma LAN intentan usar la misma IP y el switch no sabe a quién entregar los paquetes, dejando a ambos equipos sin conectividad.</p>
+                    <p><strong>2) Causas posibles:</strong><br>
+                    1) Falla de DHCP: El servidor DHCP del router asignó la .10 a la PC N°10, sin detectar que ya estaba en uso (sucede si el lease time expiró).<br>
+                    2) IP manual: Alguien configuró la PC N°2 con IP estática 192.168.1.10 y el DHCP la entregó a otra PC porque no sabía que estaba ocupada.</p>
+                    <p><strong>3) Solución del técnico:</strong><br>
+                    - <em>Solución inmediata:</em> En la PC N°10 ejecutar en CMD los comandos <code>ipconfig /release</code> y <code>ipconfig /renew</code> para pedir una IP nueva al DHCP.<br>
+                    - <em>Solución definitiva:</em> Ingresar al router, en la configuración del DHCP crear una reserva de IP para la PC N°2, asociando su dirección MAC a la IP 192.168.1.10. Así el DHCP nunca la entregará a otro equipo.</p>
+                    <img src="ip.jpg.webp" alt="ipconfig" style="width:100%; max-width:600px; display:block; margin:15px auto; border-radius:8px; border: 1px solid #4f545c;">
+                </div>
+            </div>
+
+            <!-- Evaluación Final -->
+            <div class="clase-card" style="border-left: 4px solid #faa61a;">
+                <div class="fecha-tag" style="color: #faa61a;">Evaluación Teórica Final</div>
+                <div class="titulo-actividad">Respuestas del Examen del Cuatrimestre</div>
+                <div class="respuesta">
+                    <p><strong>1. Si ustedes definen el concept de "estresamiento de hardware", ¿Cuál es la descripción más precisa?</strong><br>
+                    Marcada: b) El proceso de exigir los componentes al 100% de su capacidad bajo condiciones controladas.</p>
+                    <p><strong>2. Durante una auditoría técnica en una empresa, ¿Cuál de los siguientes motivos justifica que ustedes realicen una prueba de esfuerzo?</strong><br>
+                    Marcada: b) Detectar fallas físicas ocultas y verificar la eficiencia de la refrigeración antes de usar los equipos.</p>
+                    <p><strong>3. Si una computadora se apaga por completo y de golpe (sin mostrar pantallas de error) a los pocos minutos de iniciar un test de estrés general, ¿Qué componente deben sospechar ustedes que está fallando principalmente?</strong><br>
+                    Marcada: c) PSU o protección térmica.</p>
+                    <p><strong>4. ¿Cuál es el orden metodológico correcto que ustedes deben seguir para ejecutar una prueba de diagnóstico segura en el laboratorio?</strong><br>
+                    Marcada: b) Abrir el software de monitoreo (HWMonitor), registrar la temperatura inicial, iniciar el programa de estrés y controlar los valores en tiempo real.</p>
+                    <p><strong>5. Al analizar la planilla de registro de datos de un test de CPU, ustedes notan que la temperatura escaló de 40°C a 98°C en menos de 30 segundos ¿Qué acción técnica inmediata deben tomar?</strong><br>
+                    Marcada: c) Abortar la prueba inmediatamente para evitar un daño permanente por sobrecalentamiento.</p>
+                </div>
+            </div>
+
+            <!-- Cierre de Cuatrimestre -->
+            <div class="clase-card" style="background-color: #202225; text-align: center;">
+                <div class="fecha-tag" style="color: #7289da; border: none; padding: 0;">Fecha de entrega: 19/06/26</div>
+                <div class="titulo-actividad" style="margin: 5px 0 0 0;">Actividad final para acreditar la materia</div>
+                <p style="margin-bottom: 0;">De forma individual elaborar una presentación multimedia sobre todos los temas vistos en el cuatrimestre.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script de control interactivo -->
+    <script>
+        function filtrarMes(idMes, botonPresionado) {
+            // 1. Ocultar todos los bloques de meses
+            var bloquesMeses = document.getElementsByClassName("content-mes");
+            for (var i = 0; i < bloquesMeses.length; i++) {
+                bloquesMeses[i].style.display = "none";
+            }
+
+            // 2. Quitar el estado activo de todos los botones
+            var botones = document.getElementsByClassName("btn-mes");
+            for (var j = 0; j < botones.length; j++) {
+                botones[j].classList.remove("activo");
+            }
+
+            // 3. Mostrar el mes seleccionado y encender el botón
+            var mesSeleccionado = document.getElementById(idMes);
+            mesSeleccionado.style.display = "block";
+            botonPresionado.classList.add("activo");
+
+            // 4. Resetear el scroll al inicio del contenido del mes de forma limpia
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Cargar marzo por defecto al abrir la página
+        window.onload = function() {
+            var primerBoton = document.querySelector('.btn-mes');
+            if(primerBoton) primerBoton.click();
+        };
+    </script>
+</body>
+</html>
